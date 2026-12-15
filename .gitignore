@@ -1,0 +1,33 @@
+# --- Secrets & local state (never commit) ---
+secrets.json
+bridge.log
+bridge-seen.txt
+auto-inject.log
+snowluma.log
+
+# --- SnowLuma runtime data (private: accounts, tokens, messages, logs) ---
+config/
+data/
+logs/
+
+# --- Vendored SnowLuma runtime (large binaries, third-party) ---
+node.exe
+index.mjs
+client/
+native/
+tmp/
+check-node-version.cjs
+launcher.bat
+package.json
+release.json
+EULA.md
+PRIVACY.md
+
+# --- Generated task definition (contains absolute paths) ---
+bridge-task.xml
+
+# --- Windows / editor noise ---
+Thumbs.db
+desktop.ini
+.vscode/
+*.tmp

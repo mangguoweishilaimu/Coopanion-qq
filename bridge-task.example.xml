@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-16"?>
+<!-- Template: replace <DOMAIN\USER> with your account and C:\path\to\SnowLuma with the folder
+     this repo is checked out to. Import with:
+       schtasks /create /tn "DSH-QQ-Bridge" /xml bridge-task.example.xml /f
+-->
+<Task version="1.4" xmlns="http://schemas.microsoft.com/windows/2004/02/mit/task">
+  <RegistrationInfo><Description>Keep the QQ bridge alive while Coopanion runs.</Description></RegistrationInfo>
+  <Triggers>
+    <LogonTrigger><Enabled>true</Enabled><UserId>&lt;DOMAIN\USER&gt;</UserId></LogonTrigger>
+    <TimeTrigger>
+      <!-- Use a start time in the past; a future start boundary delays the repetition. -->
+      <StartBoundary>2020-01-01T00:00:00</StartBoundary>
+      <Repetition><Interval>PT1M</Interval><StopAtDurationEnd>false</StopAtDurationEnd></Repetition>
+      <Enabled>true</Enabled>
+    </TimeTrigger>
+  </Triggers>
+  <Principals>
+    <Principal id="Author">
+      <UserId>&lt;DOMAIN\USER&gt;</UserId>
+      <LogonType>InteractiveToken</LogonType>
+      <RunLevel>LeastPrivilege</RunLevel>
+    </Principal>
+  </Principals>
+  <Settings>
+    <MultipleInstancesPolicy>IgnoreNew</MultipleInstancesPolicy>
+    <DisallowStartIfOnBatteries>false</DisallowStartIfOnBatteries>
+    <StopIfGoingOnBatteries>false</StopIfGoingOnBatteries>
+    <AllowHardTerminate>true</AllowHardTerminate>
+    <StartWhenAvailable>true</StartWhenAvailable>
+    <RunOnlyIfNetworkAvailable>false</RunOnlyIfNetworkAvailable>
+    <IdleSettings><StopOnIdleEnd>false</StopOnIdleEnd><RestartOnIdle>false</RestartOnIdle></IdleSettings>
+    <AllowStartOnDemand>true</AllowStartOnDemand>
+    <Enabled>true</Enabled>
+    <Hidden>true</Hidden>
+    <ExecutionTimeLimit>PT5M</ExecutionTimeLimit>
+    <Priority>7</Priority>
+  </Settings>
+  <Actions Context="Author">
+    <Exec>
+      <Command>C:\Windows\System32\wscript.exe</Command>
+      <Arguments>"C:\path\to\SnowLuma\bridge-check.vbs"</Arguments>
+      <WorkingDirectory>C:\path\to\SnowLuma</WorkingDirectory>
+    </Exec>
+  </Actions>
+</Task>
